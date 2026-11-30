@@ -29,7 +29,19 @@ module.exports = (sequelize, DataTypes) => {
         tableName: "komik",
         timestamps: false
     });
-    
+    komik.accociate=(models) => {
+        komik.belongsTo(models.author, {
+            foreignKey: "author_id",
+            as: "author",
+        });
+        komik.belongsToMany(models.genre, {
+            trough: "komik_genre",
+            foreignKey: "komik_id",
+            otherKey : "genre_id",
+            as: "genres",
+        });
+    };
+    return komik;
 
 };
 
